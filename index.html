@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afterglow · Campus shop demo</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:24px;color:#202139;background:#faf9f6;font:17px/1.5 system-ui}
+header,article div,form,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #ccc;padding-bottom:20px}header strong{font-size:24px;letter-spacing:-1px}h1{letter-spacing:-.05em;font-size:clamp(32px,6vw,60px);margin:40px 0 0}
+p{margin:6px 0 24px}button,input,select{border:1px solid #ccc;border-radius:10px;background:white;color:inherit;font:inherit;padding:10px 14px}button{cursor:pointer;background:#312858;color:white;border:0}button:hover{background:#634eaa}input{flex:1;min-width:150px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin:24px 0}
+article,dialog{background:white;border:1px solid #ddd;border-radius:20px;padding:18px}h2{font-size:20px}
+.product-art{background:#e5e1fc;border-radius:12px;justify-content:center}.art-audio{background:#ffdfc7}.art-power{background:#d1ede0}
+svg{width:80%;height:160px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.illustration-orbit{stroke:none;fill:#ffffff55}.illustration-label{display:none}
+dialog{width:min(460px,95vw);color:inherit}dialog::backdrop{background:#18142c99}footer{padding:12px 0;border-top:1px solid #ddd}
+</style>
+<header><strong>Afterglow</strong><button id="open">Bag (0)</button></header>
+<h1>Campus essentials</h1>
+<p>DAIICT campus shop demo · Sample prices only. No real orders or payments.</p>
+<form role="search"><input type="search" aria-label="Find products" placeholder="Find products"><select aria-label="Filter by price"><option value="999999">All prices</option><option value="199">Up to ₹199</option><option value="499">Up to ₹499</option></select></form>
+<main></main>
+<dialog aria-label="Shopping bag"><header><strong>Your bag</strong><button id="close">Close</button></header><section></section><output aria-live="polite"></output></dialog>
+<script type="module" src="./shop.js"></script>
+</html>
