@@ -14,6 +14,8 @@ function change(item, delta) {
   if (count > 0) bag.set(item, count);
   else bag.delete(item);
   const list = find('section');
+  const removeButtons = [...list.querySelectorAll('button')];
+  const focusedIndex = removeButtons.indexOf(document.activeElement);
   list.replaceChildren();
   let total = 0, quantity = 0;
   for (const [product, qty] of bag) {
@@ -26,6 +28,10 @@ function change(item, delta) {
     list.append(row);
     quantity += qty;
     total += qty * product.pricePaise;
+  }
+  if (focusedIndex !== -1) {
+    const next = list.querySelectorAll('button');
+    (next[Math.min(focusedIndex, next.length - 1)] ?? find('#close')).focus();
   }
   find('#open').textContent = 'Bag (' + quantity + ')';
   find('output').textContent = quantity ? 'Subtotal ' + money(total) : 'Your bag is empty.';
